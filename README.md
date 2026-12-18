@@ -20,6 +20,14 @@ external configuration URL.
 The presence of this fixture does not establish a vulnerability in any site.
 On modern Swagger UI versions the historical vector should be sanitized.
 
+`openapi-cve-2026-41238.json` is a conditional test for the DOMPurify
+`CUSTOM_ELEMENT_HANDLING` fallback issue. It includes a custom element with a
+harmless `onfocus` alert and JSON `__proto__` / `constructor.prototype` keys.
+The CVE requires actual `RegExp` objects to be present on `Object.prototype`
+before the Markdown is sanitized. JSON can only supply strings here; this
+fixture does not establish that prerequisite or a working XSS. The visible
+marker proves only that the remote definition loaded.
+
 `swagger-config-v2.json` points to `openapi-v2.yaml`, which has a visible V2
 marker and two harmless rendering probes. Seeing the V2 title confirms the
 remote specification loaded. Only an alert displaying the current site origin
