@@ -10,10 +10,12 @@ Swagger UI configuration document that points to it. The files are separate beca
 Swagger UI's `url` parameter accepts a definition, while `configUrl` accepts
 a configuration document.
 
-Use `?url=https://raw.githubusercontent.com/lucasr-o/ufabc-next-swagger-ui-validation/main/openapi.json`
-to load the definition directly, or
-`?configUrl=https://raw.githubusercontent.com/lucasr-o/ufabc-next-swagger-ui-validation/main/swagger-config.json`
-to load it through the Swagger UI configuration.
+Paste `https://raw.githubusercontent.com/lucasr-o/ufabc-next-swagger-ui-validation/main/openapi.json`
+into the **Explore** field to load the JSON definition. The tested UFABC Next
+Swagger UI initializer sets its definition URL to `resolveUrl('./json')` and
+does not load this file from the `url` or `configUrl` query parameters.
+`swagger-config.json` is provided for Swagger UI instances that accept an
+external configuration URL.
 
 The presence of this fixture does not establish a vulnerability in any site.
 On modern Swagger UI versions the historical vector should be sanitized.
