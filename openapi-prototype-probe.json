@@ -1,0 +1,44 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "UFABC Next - prototype marker probe",
+    "version": "1.0.0",
+    "description": "Inert marker test; no script or external request is embedded.",
+    "__proto__": {
+      "swuPrototypeProbe": "info-marker"
+    },
+    "constructor": {
+      "prototype": {
+        "swuConstructorProbe": "info-marker"
+      }
+    }
+  },
+  "__proto__": {
+    "swuPrototypeProbe": "root-marker"
+  },
+  "constructor": {
+    "prototype": {
+      "swuConstructorProbe": "root-marker"
+    }
+  },
+  "paths": {
+    "/validation-only": {
+      "get": {
+        "summary": "Inert prototype marker operation",
+        "__proto__": {
+          "swuPrototypeProbe": "operation-marker"
+        },
+        "constructor": {
+          "prototype": {
+            "swuConstructorProbe": "operation-marker"
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Display-only response"
+          }
+        }
+      }
+    }
+  }
+}
