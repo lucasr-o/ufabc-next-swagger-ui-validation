@@ -17,3 +17,7 @@ On modern Swagger UI versions the historical vector should be sanitized.
 marker and two harmless rendering probes. Seeing the V2 title confirms the
 remote specification loaded. Only an alert displaying the current site origin
 would establish script execution for one of these probes.
+
+`swagger2-v3.yaml` reproduces the historical researcher example in Swagger 2.0
+format. It uses the same harmless alert and a visible V3 marker. This checks
+whether the OpenAPI 3.0 versus Swagger 2.0 rendering path changes the result.

