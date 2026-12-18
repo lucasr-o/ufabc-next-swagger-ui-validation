@@ -12,3 +12,8 @@ a configuration document.
 
 The presence of this fixture does not establish a vulnerability in any site.
 On modern Swagger UI versions the historical vector should be sanitized.
+
+`swagger-config-v2.json` points to `openapi-v2.yaml`, which has a visible V2
+marker and two harmless rendering probes. Seeing the V2 title confirms the
+remote specification loaded. Only an alert displaying the current site origin
+would establish script execution for one of these probes.
